@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Curso de Maquiagem Profissional</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+body {margin:0; font-family: 'Inter', Arial, sans-serif; background:#fffafc; color:#333; overflow-x:hidden;}
+a {text-decoration:none;}
+img {max-width:100%; border-radius:12px;}
+
+/* Header */
+header {background:#f48fb1; color:#fff; padding:80px 20px; text-align:center; position:relative; overflow:hidden;}
+header h1 {font-size:40px; margin-bottom:15px; animation:fadeInDown 1s;}
+header p {font-size:18px; max-width:700px; margin:0 auto; animation:fadeInUp 1s;}
+@keyframes fadeInDown {0%{opacity:0; transform:translateY(-30px);}100%{opacity:1; transform:translateY(0);}}
+@keyframes fadeInUp {0%{opacity:0; transform:translateY(30px);}100%{opacity:1; transform:translateY(0);}}
+
+/* Navegação */
+nav {display:flex; justify-content:center; gap:20px; background:#fff; border-bottom:1px solid #eee; padding:12px; position:sticky; top:0; z-index:100;}
+nav a {color:#f48fb1; font-weight:700; transition:0.3s;}
+nav a:hover {color:#d81b60;}
+
+/* Slider */
+.slider {position:relative; overflow:hidden; border-radius:12px; max-width:1000px; margin:40px auto;}
+.slides {display:flex; transition:transform 0.5s ease-in-out;}
+.slides img {width:100%; flex-shrink:0;}
+.slider-buttons {position:absolute; top:50%; width:100%; display:flex; justify-content:space-between; transform:translateY(-50%);}
+.slider-buttons button {background:rgba(0,0,0,0.3); border:none; color:#fff; padding:12px; border-radius:50%; cursor:pointer; font-size:20px;}
+.slider-indicators {position:absolute; bottom:15px; width:100%; text-align:center;}
+.slider-indicators span {display:inline-block; width:12px; height:12px; margin:0 5px; background:rgba(0,0,0,0.3); border-radius:50%; cursor:pointer;}
+.slider-indicators span.active {background:#fff;}
+
+/* Seções */
+section {padding:60px 20px; max-width:1200px; margin:0 auto;}
+h2 {color:#f48fb1; margin-bottom:30px; text-align:center; font-size:32px;}
+
+/* Grid Cards */
+.grid {display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:30px;}
+.card {background:#fff; border:1px solid #eee; padding:20px; border-radius:12px; box-shadow:0 6px 25px rgba(0,0,0,0.05); transition:transform 0.3s, box-shadow 0.3s; opacity:0; transform:translateY(30px);}
+.card.visible {opacity:1; transform:translateY(0);}
+.card:hover {transform:translateY(-5px); box-shadow:0 12px 30px rgba(0,0,0,0.1);}
+.card h3 {margin-bottom:10px; color:#f48fb1;}
+.card p {font-size:15px; color:#555; line-height:1.5;}
+
+/* Galeria interativa */
+.gallery {display:flex; flex-wrap:wrap; gap:20px; justify-content:center;}
+.gallery img {width:300px; cursor:pointer; transition:0.3s;}
+.gallery img:hover {transform:scale(1.05);}
+
+/* Depoimentos */
+.testimonials {display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px; margin-top:20px;}
+.testimonial {background:#fff; border:1px solid #eee; padding:20px; border-radius:12px; box-shadow:0 6px 25px rgba(0,0,0,0.05);}
+.testimonial p {font-style:italic; margin-bottom:10px;}
+.testimonial strong {color:#f48fb1;}
+
+/* Botões */
+.cta {display:inline-block; padding:15px 25px; background:#f48fb1; color:#fff; border-radius:12px; font-weight:700; margin-top:15px; transition:0.3s;}
+.cta:hover {background:#d81b60;}
+
+/* Footer */
+footer {text-align:center; padding:30px 20px; background:#f0f0f0; font-size:14px; color:#555;}
+
+/* Responsivo */
+@media (max-width:768px){header h1{font-size:28px;} nav{flex-direction:column; gap:10px;}}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+<h1>Curso de Maquiagem Profissional</h1>
+<p>Aprenda técnicas de maquiagem, descubra seu tom de pele e transforme seu talento em profissão!</p>
+</header>
+
+<!-- Navegação -->
+<nav>
+<a href="#sobre">Sobre</a>
+<a href="#modulos">Módulos</a>
+<a href="#dicas">Dicas</a>
+<a href="#galeria">Galeria</a>
+<a href="#depoimentos">Depoimentos</a>
+<a href="#inscricao">Inscreva-se</a>
+</nav>
+
+<!-- Slider -->
+<section id="sobre">
+<div class="slider" id="heroSlider">
+  <div class="slides">
+    <img src="https://images.unsplash.com/photo-1588776814546-70cf36b2b3f8?auto=format&fit=crop&w=1000&q=80" alt="Maquiagem 1">
+    <img src="https://images.unsplash.com/photo-1595427214933-6f42d4b31d86?auto=format&fit=crop&w=1000&q=80" alt="Maquiagem 2">
+    <img src="https://images.unsplash.com/photo-1588776814696-0f5e4390b36b?auto=format&fit=crop&w=1000&q=80" alt="Maquiagem 3">
+  </div>
+  <div class="slider-buttons">
+    <button id="prev">❮</button>
+    <button id="next">❯</button>
+  </div>
+  <div class="slider-indicators">
+    <span class="active"></span>
+    <span></span>
+    <span></span>
+  </div>
+</div>
+<p style="text-align:center; font-size:16px; max-width:700px; margin:20px auto;">Curso completo de maquiagem do básico ao avançado, com técnicas profissionais.</p>
+</section>
+
+<!-- Módulos -->
+<section id="modulos">
+<h2>Módulos do Curso</h2>
+<div class="grid">
+<div class="card">
+<img src="https://images.unsplash.com/photo-1601597113606-3c303de2b5d8?auto=format&fit=crop&w=800&q=80" alt="Preparo da pele">
+<h3>Preparação da Pele</h3>
+<p>Aprenda limpeza, hidratação e aplicação de base para acabamento perfeito.</p>
+</div>
+<div class="card">
+<img src="https://images.unsplash.com/photo-1598514982746-611e6b78c7d4?auto=format&fit=crop&w=800&q=80" alt="Olhos e lábios">
+<h3>Olhos e Lábios</h3>
+<p>Delineado, esfumado, cílios e batons para todas as ocasiões.</p>
+</div>
+<div class="card">
+<img src="https://images.unsplash.com/photo-1588776814696-0f5e4390b36b?auto=format&fit=crop&w=800&q=80" alt="Tom de pele">
+<h3>Descobrindo seu Tom de Pele</h3>
+<p>Identifique seu subtom e escolha cores ideais de base, blush e corretivo.</p>
+</div>
+</div>
+</section>
+
+<!-- Dicas -->
+<section id="dicas">
+<h2>Dicas de Maquiagem</h2>
+<div class="grid">
+<div class="card">
+<img src="https://images.unsplash.com/photo-1588776814546-70cf36b2b3f8?auto=format&fit=crop&w=800&q=80" alt="Escolha de cores">
+<h3>Escolha de Cores</h3>
+<p>Combine cores que valorizam seu estilo e tom de pele.</p>
+</div>
+<div class="card">
+<img src="https://images.unsplash.com/photo-1598514982746-611e6b78c7d4?auto=format&fit=crop&w=800&q=80" alt="Aplicação correta">
+<h3>Aplicação Correta</h3>
+<p>Ordem certa de aplicação para durabilidade e acabamento profissional.</p>
+</div>
+</div>
+</section>
+
+<!-- Galeria -->
+<section id="galeria">
+<h2>Galeria Interativa</h2>
+<div class="gallery">
+<img src="https://images.unsplash.com/photo-1601597113606-3c303de2b5d8?auto=format&fit=crop&w=400&q=80" alt="Antes e depois">
+<img src="https://images.unsplash.com/photo-1598514982746-611e6b78c7d4?auto=format&fit=crop&w=400&q=80" alt="Técnicas de maquiagem">
+<img src="https://images.unsplash.com/photo-1588776814696-0f5e4390b36b?auto=format&fit=crop&w=400&q=80" alt="Olhos e batom">
+</div>
+</section>
+
+<!-- Depoimentos -->
+<section id="depoimentos">
+<h2>Depoimentos de Alunos</h2>
+<div class="testimonials">
+<div class="testimonial">
+<p>"Aprendi técnicas incríveis e já consigo atender clientes!"</p>
+<strong>— Mariana S.</strong>
+</div>
+<div class="testimonial">
+<p>"O curso é completo, fácil de seguir e muito profissional."</p>
+<strong>— Juliana R.</strong>
+</div>
+<div class="testimonial">
+<p>"Descobri meu tom de pele e minhas makes ficaram perfeitas!"</p>
+<strong>— Ana L.</strong>
+</div>
+</div>
+</section>
+
+<!-- Inscrição -->
+<section id="inscricao" style="text-align:center;">
+<h2>Garanta sua Vaga</h2>
+<p>Curso completo de maquiagem por apenas <strong>R$ 15,99</strong></p>
+<a href="https://kiwify.com.br/checkout/ficticio" class="cta">Quero me inscrever</a>
+</section>
+
+<!-- Footer -->
+<footer>
+<p>© <span id="year"></span> Curso de Maquiagem — Todos os direitos reservados</p>
+</footer>
+
+<!-- Scripts Slider e animação -->
+<script>
+const slides = document.querySelector('#heroSlider .slides');
+const slideImages = document.querySelectorAll('#heroSlider .slides img');
+const indicators = document.querySelectorAll('#heroSlider .slider-indicators span');
+let index = 0;
+
+function showSlide(i){
+  slides.style.transform = `translateX(-${i*100}%)`;
+  indicators.forEach((dot,j)=>dot.classList.toggle('active', j===i));
+}
+
+document.getElementById('next').addEventListener('click',()=>{index=(index+1)%slideImages.length; showSlide(index);});
+document.getElementById('prev').addEventListener('click',()=>{index=(index-1+slideImages.length)%slideImages.length; showSlide(index);});
+setInterval(()=>{index=(index+1)%slideImages.length; showSlide(index);},4000);
+
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// Scroll animation cards
+const cards = document.querySelectorAll('.card');
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+    }
+  });
+},{threshold:0.2});
+cards.forEach(card=>observer.observe(card));
+</script>
+
+</body>
+  </html>
